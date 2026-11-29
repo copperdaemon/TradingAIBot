@@ -1,19 +1,27 @@
 import { useState } from 'react'
 import Login from './Login'
+import Layout from './Layout'
+import Settings from './Settings'
 
 function App() {
-  const [loggedIn, setLoggedIn] = useState(false)
+  const [page, setPage] = useState('login')
 
-  if (!loggedIn) {
-    return <Login onLogin={() => setLoggedIn(true)} />
+  if (page === 'login') {
+    return <Login onLogin={() => setPage('settings')} />
   }
 
   return (
-    <div className="min-h-screen bg-gray-100">
-      <h1 className="pt-10 text-center text-3xl font-bold text-gray-800">
-        Logged in
-      </h1>
-    </div>
+    <Layout page={page} onNavigate={setPage} onLogout={() => setPage('login')}>
+      <div className={page === 'settings' ? '' : 'hidden'}>
+        <Settings />
+      </div>
+      {page === 'dashboard' && (
+        <div>
+          <h1 className="text-3xl font-extrabold">Dashboard</h1>
+          <p className="mt-2 text-[#9DB8DD]">Coming next.</p>
+        </div>
+      )}
+    </Layout>
   )
 }
 
