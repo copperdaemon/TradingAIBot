@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Login from './Login'
 import Layout from './Layout'
 import Settings from './Settings'
-
+import Dashboard from './Dashboard'
 function App() {
   const [page, setPage] = useState('login')
 
@@ -15,12 +15,9 @@ function App() {
       <div className={page === 'settings' ? '' : 'hidden'}>
         <Settings />
       </div>
-      {page === 'dashboard' && (
-        <div>
-          <h1 className="text-3xl font-extrabold">Dashboard</h1>
-          <p className="mt-2 text-[#9DB8DD]">Coming next.</p>
-        </div>
-      )}
+      <div className={page === 'dashboard' ? '' : 'hidden'}>
+        <Dashboard />
+      </div>
     </Layout>
   )
 }
